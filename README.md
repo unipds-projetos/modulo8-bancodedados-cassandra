@@ -930,10 +930,10 @@ mvn spring-boot:run
 
 ```cql
 -- 1. Verificar se está usando partition key
--- ❌ Lento (sem partition key):
+-- Lento (sem partition key):
 SELECT * FROM orders WHERE status = 'PENDING' ALLOW FILTERING;
 
--- ✅ Rápido (com partition key):
+-- Rápido (com partition key):
 SELECT * FROM orders WHERE customer_id = ?;
 
 -- 2. Verificar índices
